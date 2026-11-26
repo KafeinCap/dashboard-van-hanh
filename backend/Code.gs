@@ -23,10 +23,7 @@ function setup() {
     writeTable_('users', [{ username: 'admin', fullname: 'Quản trị hệ thống', role: 'admin', location: '', active: true, password_hash: hash_('admin', 'admin123') }]);
   }
   // Nạp nhân sự đang làm (Mã NV + Họ tên)
-  if (!readTable_('staff').length) {
-    const st = JSON.parse(UrlFetchApp.fetch('https://cafeinforlife.github.io/dashboard-van-hanh/data/staff.json').getContentText());
-    writeTable_('staff', st.map((x) => ({ code: x[0], name: x[1], active: true })));
-  }
+  // 26/11: danh sách nhân sự không còn để công khai trên GitHub – nhập bằng Excel (tab Danh mục) hoặc gõ thẳng vào sheet 'staff'.
   // Nạp danh sách kho/cửa hàng theo mã Location ERP
   if (!readTable_('locations').length) {
     const res = UrlFetchApp.fetch('https://cafeinforlife.github.io/dashboard-van-hanh/data/locations.json');
